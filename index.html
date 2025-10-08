@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Emit do Filho para o Pai</title>
+  <script src="https://unpkg.com/vue@3"></script>
+  <style>
+    .mensagem {
+      background-color: #fff0f5;
+      padding: 12px;
+      margin: 12px auto;
+      width: 300px;
+      border: 2px dashed #e91e63;
+      text-align: center;
+      border-radius: 6px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 6px 12px;
+      background: #e91e63;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <mensagem-component @mensagem-enviada="receberMensagem"></mensagem-component>
+    <p v-if="mensagemRecebida">Mensagem recebida do filho: <strong>{{ mensagemRecebida }}</strong></p>
+  </div>
+
+  <script>
+    const MensagemComponent = {
+      template: `
+        <div class="mensagem">
+          <p>Sou um componente filho.</p>
+          <button @click="enviarParaPai">Enviar mensagem ao pai</button>
+        </div>
+      `,
+      methods: {
+        enviarParaPai() {
+          this.$emit('mensagem-enviada', 'Olá Pai! Fui enviado via $emit 🎯');
+        }
+      }
+    };
+
+    const app = Vue.createApp({
+      data() {
+        return {
+          mensagemRecebida: ''
+        }
+      },
+      methods: {
+        receberMensagem(mensagem) {
+          this.mensagemRecebida = mensagem;
+        }
+      }
+    });
+
+    app.component('mensagem-component', MensagemComponent);
+    app.mount('#app');
+  </script>
+</body>
+</html>
